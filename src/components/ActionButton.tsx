@@ -11,6 +11,7 @@ interface ActionButtonProps {
   showArrow?: boolean;
   fullWidth?: boolean;
   className?: string;
+  disabled?: boolean; // Added the disabled prop
 }
 
 const ActionButton: React.FC<ActionButtonProps> = ({
@@ -21,6 +22,7 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   showArrow = false,
   fullWidth = false,
   className = "",
+  disabled = false, // Added default value for disabled
 }) => {
   const baseClasses = "rounded-full font-medium flex items-center justify-center transition-all duration-325 ease-out-expo";
   
@@ -36,13 +38,15 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   };
   
   const widthClass = fullWidth ? "w-full" : "";
+  const disabledClass = disabled ? "opacity-50 cursor-not-allowed pointer-events-none" : "";
 
   return (
     <motion.button
-      whileTap={{ scale: 0.98 }}
-      whileHover={{ scale: 1.02 }}
-      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${className}`}
+      whileTap={{ scale: disabled ? 1 : 0.98 }}
+      whileHover={{ scale: disabled ? 1 : 1.02 }}
+      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${disabledClass} ${className}`}
       onClick={onClick}
+      disabled={disabled}
     >
       <span>{label}</span>
       {showArrow && (
