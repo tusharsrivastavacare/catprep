@@ -20,10 +20,12 @@ const CourseDirectory: React.FC = () => {
 
   const handleTopicClick = (topic: Topic) => {
     setSelectedTopic(topic);
-    // Scroll to topic view
+    // Scroll to topic view on mobile
     setTimeout(() => {
       const topicView = document.getElementById("topic-view");
-      topicView?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.innerWidth < 1024) { // Only scroll on mobile/tablet
+        topicView?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }, 100);
   };
 
@@ -47,7 +49,7 @@ const CourseDirectory: React.FC = () => {
     </motion.div>
   );
 
-  const renderSubsection = (subsection: Subsection, sectionId: string) => {
+  const renderSubsection = (subsection: Subsection) => {
     const isExpanded = expandedSubsections[subsection.id] ?? false;
     
     return (
@@ -120,7 +122,7 @@ const CourseDirectory: React.FC = () => {
                 {courseData.map(section => (
                   <TabsContent key={section.id} value={section.id} className="space-y-4">
                     {section.subsections.map(subsection => 
-                      renderSubsection(subsection, section.id)
+                      renderSubsection(subsection)
                     )}
                   </TabsContent>
                 ))}
@@ -138,7 +140,7 @@ const CourseDirectory: React.FC = () => {
                   <FilePlus2 size={60} className="text-cat-lighter mb-4" />
                   <h3 className="text-xl font-medium mb-2">Select a topic to start learning</h3>
                   <p className="text-cat-lighter max-w-md">
-                    Choose any topic from the directory to view the video lesson and download the PDF materials
+                    Choose any topic from the directory to access the learning materials
                   </p>
                 </div>
               )}
