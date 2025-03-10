@@ -1,4 +1,3 @@
-
 // Constants for localStorage keys
 export const LS_KEYS = {
   VA_RATING: 'cat_va_rating',
@@ -6,6 +5,10 @@ export const LS_KEYS = {
   DI_RATING: 'cat_di_rating',
   LR_RATING: 'cat_lr_rating',
   QUANT_ARITHMETIC_RATING: 'cat_quant_arithmetic_rating',
+  QUANT_ALGEBRA_RATING: 'cat_quant_algebra_rating',
+  QUANT_GEOMETRY_RATING: 'cat_quant_geometry_rating',
+  QUANT_MODERN_MATHS_RATING: 'cat_quant_modern_maths_rating',
+  QUANT_NUMBER_SYSTEM_RATING: 'cat_quant_number_system_rating',
   DAYS_REMAINING: 'cat_days_remaining',
   REST_DAYS: 'cat_rest_days',
 };
@@ -38,6 +41,10 @@ export const getAllRatings = () => {
     di: getFromLocalStorage(LS_KEYS.DI_RATING, 0),
     lr: getFromLocalStorage(LS_KEYS.LR_RATING, 0),
     arithmetic: getFromLocalStorage(LS_KEYS.QUANT_ARITHMETIC_RATING, 0),
+    algebra: getFromLocalStorage(LS_KEYS.QUANT_ALGEBRA_RATING, 0),
+    geometry: getFromLocalStorage(LS_KEYS.QUANT_GEOMETRY_RATING, 0),
+    modernMaths: getFromLocalStorage(LS_KEYS.QUANT_MODERN_MATHS_RATING, 0),
+    numberSystem: getFromLocalStorage(LS_KEYS.QUANT_NUMBER_SYSTEM_RATING, 0),
   };
 };
 

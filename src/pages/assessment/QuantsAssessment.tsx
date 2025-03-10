@@ -12,13 +12,63 @@ const QuantsAssessment: React.FC = () => {
   const [arithmeticRating, setArithmeticRating] = useState<number>(
     getFromLocalStorage(LS_KEYS.QUANT_ARITHMETIC_RATING, 0)
   );
+  const [algebraRating, setAlgebraRating] = useState<number>(
+    getFromLocalStorage(LS_KEYS.QUANT_ALGEBRA_RATING, 0)
+  );
+  const [geometryRating, setGeometryRating] = useState<number>(
+    getFromLocalStorage(LS_KEYS.QUANT_GEOMETRY_RATING, 0)
+  );
+  const [modernMathsRating, setModernMathsRating] = useState<number>(
+    getFromLocalStorage(LS_KEYS.QUANT_MODERN_MATHS_RATING, 0)
+  );
+  const [numberSystemRating, setNumberSystemRating] = useState<number>(
+    getFromLocalStorage(LS_KEYS.QUANT_NUMBER_SYSTEM_RATING, 0)
+  );
 
   const handleNext = () => {
-    if (arithmeticRating > 0) {
+    if (
+      arithmeticRating > 0 &&
+      algebraRating > 0 &&
+      geometryRating > 0 &&
+      modernMathsRating > 0 &&
+      numberSystemRating > 0
+    ) {
       saveToLocalStorage(LS_KEYS.QUANT_ARITHMETIC_RATING, arithmeticRating);
+      saveToLocalStorage(LS_KEYS.QUANT_ALGEBRA_RATING, algebraRating);
+      saveToLocalStorage(LS_KEYS.QUANT_GEOMETRY_RATING, geometryRating);
+      saveToLocalStorage(LS_KEYS.QUANT_MODERN_MATHS_RATING, modernMathsRating);
+      saveToLocalStorage(LS_KEYS.QUANT_NUMBER_SYSTEM_RATING, numberSystemRating);
       navigate("/assessment/exam-details");
     }
   };
+
+  const ratingTiles = [
+    {
+      title: "Arithmetic",
+      rating: arithmeticRating,
+      setRating: setArithmeticRating,
+    },
+    {
+      title: "Algebra",
+      rating: algebraRating,
+      setRating: setAlgebraRating,
+    },
+    {
+      title: "Geometry",
+      rating: geometryRating,
+      setRating: setGeometryRating,
+    },
+    {
+      title: "Modern Maths",
+      rating: modernMathsRating,
+      setRating: setModernMathsRating,
+    },
+    {
+      title: "Number System",
+      rating: numberSystemRating,
+      setRating: setNumberSystemRating,
+    },
+  ];
 
   return (
     <div className="max-w-2xl mx-auto text-center">
@@ -35,32 +85,34 @@ const QuantsAssessment: React.FC = () => {
         
         <div className="glass rounded-xl p-6 mb-8">
           <p className="text-lg mb-4">
-            Please rate your comfort level with the following topic:
+            Please rate your comfort level with the following topics:
           </p>
           
-          <div className="pt-2 pb-6">
-            <h3 className="text-xl font-medium mb-4">Arithmetic</h3>
-            <div className="text-sm text-cat-lighter mb-4">
-              <div className="flex justify-between">
-                <span>Not comfortable</span>
-                <span>Very comfortable</span>
+          {ratingTiles.map((item, index) => (
+            <div key={index} className="pt-2 pb-6">
+              <h3 className="text-xl font-medium mb-4">{item.title}</h3>
+              <div className="text-sm text-cat-lighter mb-4">
+                <div className="flex justify-between">
+                  <span>Not comfortable</span>
+                  <span>Very comfortable</span>
+                </div>
               </div>
+              <RatingSelector value={item.rating} onChange={item.setRating} />
             </div>
-            <RatingSelector value={arithmeticRating} onChange={setArithmeticRating} />
-          </div>
-          
-          <div className="text-sm text-cat-lighter mt-2">
-            <p>
-              Note: More Quants topics will be added in future updates.
-            </p>
-          </div>
+          ))}
         </div>
         
         <div className="mt-8">
           <ActionButton
             label="Next"
             onClick={handleNext}
-            disabled={arithmeticRating === 0}
+            disabled={
+              arithmeticRating === 0 ||
+              algebraRating === 0 ||
+              geometryRating === 0 ||
+              modernMathsRating === 0 ||
+              numberSystemRating === 0
+            }
             showArrow
           />
         </div>

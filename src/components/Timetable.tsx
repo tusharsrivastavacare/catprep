@@ -3,6 +3,25 @@ import React, { useRef } from "react";
 import html2canvas from "html2canvas";
 import { saveAs } from "file-saver";
 import ActionButton from "./ActionButton";
+import { ArrowRight, Video, FileText, Calendar, Clock } from "lucide-react";
+
+interface TopicDetail {
+  videoDuration: number;
+  homeworkDuration: number;
+  daysAllocated: number;
+  hoursPerDay: number;
+  topics: string[];
+  title: string;
+}
+
+interface CalendarDay {
+  day: number;
+  items: Array<{
+    subject: string;
+    topic: string;
+    isVideo: boolean;
+  }>;
+}
 
 interface TimetableData {
   totalDays: number;
@@ -10,36 +29,16 @@ interface TimetableData {
   availableDays: number;
   mockTestDays: number;
   contentDays: number;
-  va: {
-    videoDuration: number;
-    homeworkDuration: number;
-    daysAllocated: number;
-    hoursPerDay: number;
-  };
-  rc: {
-    videoDuration: number;
-    homeworkDuration: number;
-    daysAllocated: number;
-    hoursPerDay: number;
-  };
-  di: {
-    videoDuration: number;
-    homeworkDuration: number;
-    daysAllocated: number;
-    hoursPerDay: number;
-  };
-  lr: {
-    videoDuration: number;
-    homeworkDuration: number;
-    daysAllocated: number;
-    hoursPerDay: number;
-  };
-  arithmetic: {
-    videoDuration: number;
-    homeworkDuration: number;
-    daysAllocated: number;
-    hoursPerDay: number;
-  };
+  calendarSchedule: CalendarDay[];
+  va: TopicDetail;
+  rc: TopicDetail;
+  di: TopicDetail;
+  lr: TopicDetail;
+  arithmetic: TopicDetail;
+  algebra: TopicDetail;
+  geometry: TopicDetail;
+  modernMaths: TopicDetail;
+  numberSystem: TopicDetail;
 }
 
 interface TimetableProps {
@@ -144,8 +143,75 @@ const Timetable: React.FC<TimetableProps> = ({ data }) => {
                 <td className="p-3 text-center">{data.arithmetic.homeworkDuration}</td>
                 <td className="p-3 text-center">{data.arithmetic.hoursPerDay}</td>
               </tr>
+              <tr className="border-t border-gray-100">
+                <td className="p-3 font-medium">Algebra</td>
+                <td className="p-3 text-center">{data.algebra.daysAllocated}</td>
+                <td className="p-3 text-center">{data.algebra.videoDuration}</td>
+                <td className="p-3 text-center">{data.algebra.homeworkDuration}</td>
+                <td className="p-3 text-center">{data.algebra.hoursPerDay}</td>
+              </tr>
+              <tr className="border-t border-gray-100">
+                <td className="p-3 font-medium">Geometry</td>
+                <td className="p-3 text-center">{data.geometry.daysAllocated}</td>
+                <td className="p-3 text-center">{data.geometry.videoDuration}</td>
+                <td className="p-3 text-center">{data.geometry.homeworkDuration}</td>
+                <td className="p-3 text-center">{data.geometry.hoursPerDay}</td>
+              </tr>
+              <tr className="border-t border-gray-100">
+                <td className="p-3 font-medium">Modern Maths</td>
+                <td className="p-3 text-center">{data.modernMaths.daysAllocated}</td>
+                <td className="p-3 text-center">{data.modernMaths.videoDuration}</td>
+                <td className="p-3 text-center">{data.modernMaths.homeworkDuration}</td>
+                <td className="p-3 text-center">{data.modernMaths.hoursPerDay}</td>
+              </tr>
+              <tr className="border-t border-gray-100">
+                <td className="p-3 font-medium">Number System</td>
+                <td className="p-3 text-center">{data.numberSystem.daysAllocated}</td>
+                <td className="p-3 text-center">{data.numberSystem.videoDuration}</td>
+                <td className="p-3 text-center">{data.numberSystem.homeworkDuration}</td>
+                <td className="p-3 text-center">{data.numberSystem.hoursPerDay}</td>
+              </tr>
             </tbody>
           </table>
+        </div>
+
+        <h4 className="text-lg font-semibold mb-4 flex items-center">
+          <Calendar className="mr-2" size={20} />
+          Day-by-Day Calendar Schedule
+        </h4>
+
+        <div className="space-y-4 mb-6">
+          {data.calendarSchedule.map((day) => (
+            <div key={day.day} className="glass rounded-xl p-4">
+              <h5 className="text-lg font-semibold mb-3">Day {day.day}</h5>
+              
+              {day.items.length > 0 ? (
+                <ul className="space-y-3">
+                  {day.items.map((item, i) => (
+                    <li 
+                      key={i} 
+                      className="flex items-center p-2 rounded-lg bg-white shadow-sm"
+                    >
+                      {item.isVideo ? (
+                        <Video size={18} className="mr-2 text-cat-blue flex-shrink-0" />
+                      ) : (
+                        <FileText size={18} className="mr-2 text-cat-blue flex-shrink-0" />
+                      )}
+                      <div className="flex-1">
+                        <p className="font-medium">{item.topic}</p>
+                        <p className="text-xs text-cat-lighter">
+                          {item.subject} - {item.isVideo ? "Video Lesson" : "Practice"}
+                        </p>
+                      </div>
+                      <ArrowRight size={16} className="text-cat-lighter flex-shrink-0" />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-cat-lighter italic">Rest day or mock test preparation</p>
+              )}
+            </div>
+          ))}
         </div>
 
         <div className="text-sm text-cat-lighter">
