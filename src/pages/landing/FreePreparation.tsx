@@ -23,7 +23,7 @@ const FreePreparation: React.FC = () => {
           Get a personalized study plan with free resources and guidance.
         </p>
 
-        <div className="space-y-4">
+        <div className="flex flex-col items-center justify-center space-y-4">
           <ActionButton
             label="Yes, Create My Plan"
             onClick={() => navigate("/assessment/varc-va")}

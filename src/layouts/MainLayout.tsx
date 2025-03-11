@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -48,6 +49,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-background overflow-hidden">
+      <ThemeToggle />
+      
       <div className="w-full max-w-5xl px-6 py-8 mx-auto">
         <AnimatePresence mode="wait">
           <motion.div

@@ -4,14 +4,15 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 interface ActionButtonProps {
-  label: string;
+  label?: string;
   onClick: () => void;
   variant?: "primary" | "secondary";
   size?: "small" | "medium" | "large";
   showArrow?: boolean;
   fullWidth?: boolean;
   className?: string;
-  disabled?: boolean; // Added the disabled prop
+  disabled?: boolean;
+  children?: React.ReactNode;
 }
 
 const ActionButton: React.FC<ActionButtonProps> = ({
@@ -22,7 +23,8 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   showArrow = false,
   fullWidth = false,
   className = "",
-  disabled = false, // Added default value for disabled
+  disabled = false,
+  children,
 }) => {
   const baseClasses = "rounded-full font-medium flex items-center justify-center transition-all duration-325 ease-out-expo";
   
@@ -48,9 +50,13 @@ const ActionButton: React.FC<ActionButtonProps> = ({
       onClick={onClick}
       disabled={disabled}
     >
-      <span>{label}</span>
-      {showArrow && (
-        <ArrowRight className="ml-2 h-4 w-4" />
+      {children || (
+        <>
+          <span>{label}</span>
+          {showArrow && (
+            <ArrowRight className="ml-2 h-4 w-4" />
+          )}
+        </>
       )}
     </motion.button>
   );

@@ -23,12 +23,14 @@ const LandingPage: React.FC = () => {
           Get a personalized study plan based on your strengths and schedule.
         </p>
 
-        <ActionButton
-          label="Yes, Let's Begin"
-          onClick={() => navigate("/free-preparation")}
-          size="large"
-          showArrow
-        />
+        <div className="flex justify-center">
+          <ActionButton
+            label="Yes, Let's Begin"
+            onClick={() => navigate("/free-preparation")}
+            size="large"
+            showArrow
+          />
+        </div>
       </motion.div>
     </div>
   );

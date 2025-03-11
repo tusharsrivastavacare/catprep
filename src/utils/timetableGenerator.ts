@@ -143,73 +143,61 @@ const calculateHoursPerTopic = (topic: keyof typeof TOPIC_DATA, days: number) =>
   };
 };
 
-// Distribute topics across days
-const distributeDailySchedule = (topicDetails: Record<string, any>, totalDays: number) => {
-  const calendar: Array<{day: number, items: Array<{subject: string, topic: string, isVideo: boolean}>}> = [];
-  
-  // Initialize calendar for all days
-  for (let i = 1; i <= totalDays; i++) {
-    calendar.push({
-      day: i,
-      items: []
-    });
-  }
+// Distribute topics across days - one topic per day
+const distributeDailySchedule = (topicDetails: Record<string, any>, contentDays: number) => {
+  const calendar: Array<{day: number, isMockTest?: boolean, mockTestRange?: {start: number, end: number}, items: Array<{subject: string, topic: string}>}> = [];
   
   let currentDay = 1;
+  let topicCounter = 0;
   const allSubjects = ['va', 'rc', 'di', 'lr', 'arithmetic', 'algebra', 'geometry', 'modernMaths', 'numberSystem'];
   
-  // First distribute video lessons
+  // Total number of topics to schedule
+  let totalTopics = 0;
+  allSubjects.forEach(subject => {
+    if (topicDetails[subject] && topicDetails[subject].topics) {
+      totalTopics += topicDetails[subject].topics.length;
+    }
+  });
+  
+  // Assign one topic per day
   for (const subject of allSubjects) {
-    if (!topicDetails[subject]) continue;
+    if (!topicDetails[subject] || !topicDetails[subject].topics || topicDetails[subject].topics.length === 0) {
+      continue;
+    }
     
-    const { topics, daysAllocated } = topicDetails[subject];
-    if (!topics || topics.length === 0) continue;
+    const { topics, title } = topicDetails[subject];
     
-    // Spread topics evenly across allocated days
-    const topicsPerDay = Math.max(1, Math.ceil(topics.length / daysAllocated));
-    
-    let topicIndex = 0;
-    for (let day = 0; day < daysAllocated && topicIndex < topics.length; day++) {
-      const dayOffset = (day % totalDays);
-      const targetDay = 1 + dayOffset;
-      
-      // Add topics to this day
-      for (let t = 0; t < topicsPerDay && topicIndex < topics.length; t++) {
-        calendar[dayOffset].items.push({
-          subject: topicDetails[subject].title,
-          topic: topics[topicIndex],
-          isVideo: true
+    for (const topic of topics) {
+      if (currentDay <= contentDays) {
+        calendar.push({
+          day: currentDay,
+          items: [{
+            subject: title,
+            topic: topic
+          }]
         });
-        topicIndex++;
+        
+        currentDay++;
+        topicCounter++;
       }
     }
   }
   
-  // Then distribute homework practice
-  for (const subject of allSubjects) {
-    if (!topicDetails[subject]) continue;
+  // If we have remaining days for mock tests, add them as a single entry
+  if (currentDay <= contentDays) {
+    // Add mock test days as a single entry
+    const mockTestStart = currentDay;
+    const mockTestEnd = contentDays;
     
-    const { topics, daysAllocated } = topicDetails[subject];
-    if (!topics || topics.length === 0) continue;
-    
-    // Spread topics evenly across allocated days
-    const topicsPerDay = Math.max(1, Math.ceil(topics.length / daysAllocated));
-    
-    let topicIndex = 0;
-    for (let day = 0; day < daysAllocated && topicIndex < topics.length; day++) {
-      // Offset by 1 day so homework follows the video lesson
-      const dayOffset = ((day + 1) % totalDays);
-      
-      // Add topics to this day
-      for (let t = 0; t < topicsPerDay && topicIndex < topics.length; t++) {
-        calendar[dayOffset].items.push({
-          subject: topicDetails[subject].title,
-          topic: topics[topicIndex],
-          isVideo: false
-        });
-        topicIndex++;
-      }
-    }
+    calendar.push({
+      day: mockTestStart,
+      isMockTest: true,
+      mockTestRange: {
+        start: mockTestStart,
+        end: mockTestEnd
+      },
+      items: []
+    });
   }
   
   return calendar;
@@ -272,7 +260,7 @@ export const generateTimetable = () => {
     numberSystem: calculateHoursPerTopic('NUMBER_SYSTEM', scaledNumberSystemDays),
   };
   
-  // Generate day-by-day calendar
+  // Generate day-by-day calendar with one topic per day
   const calendar = distributeDailySchedule(topicDetails, contentDays);
   
   // Return the full timetable data
