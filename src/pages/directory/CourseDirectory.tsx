@@ -155,7 +155,7 @@ const CourseDirectory: React.FC = () => {
                 >
                   <div className="flex items-center">
                     <BookOpen className="mr-3 text-cat-blue" size={20} />
-                    <span className="font-medium">More things to help you study</span>
+                    <span className="font-medium">More content</span>
                   </div>
                 </div>
               </div>
