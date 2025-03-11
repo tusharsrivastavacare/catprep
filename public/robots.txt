@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://catprepfree.vercel.app/sitemap.xml

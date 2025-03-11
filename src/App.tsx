@@ -25,6 +25,14 @@ import TimetableGenerator from "./pages/assessment/TimetableGenerator";
 // Directory page
 import CourseDirectory from "./pages/directory/CourseDirectory";
 
+// SEO-optimized URLs
+const routeMapping = {
+  "cat-mock-tests": "/assessment/exam-details",
+  "cat-study-material": "/directory",
+  "cat-exam-strategy": "/assessment/timetable",
+  "free-cat-preparation": "/free-preparation"
+};
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -54,6 +62,12 @@ const App = () => (
               
               {/* Directory page */}
               <Route path="/directory" element={<CourseDirectory />} />
+              
+              {/* SEO-optimized URL routes */}
+              <Route path="/cat-mock-tests" element={<ExamDetails />} />
+              <Route path="/cat-study-material" element={<CourseDirectory />} />
+              <Route path="/cat-exam-strategy" element={<TimetableGenerator />} />
+              <Route path="/free-cat-preparation" element={<FreePreparation />} />
               
               {/* Catch-all for not found */}
               <Route path="*" element={<NotFound />} />

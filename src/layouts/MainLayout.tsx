@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import ThemeToggle from "../components/ThemeToggle";
+import FAQSection from "../components/FAQSection";
+import NewsletterSignup from "../components/NewsletterSignup";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -36,6 +38,16 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [displayLocation, setDisplayLocation] = useState(location);
   const [transitionStage, setTransitionStage] = useState("fadeIn");
 
+  // Track page views for analytics
+  useEffect(() => {
+    // Send page view to Google Analytics if available
+    if (window.gtag) {
+      window.gtag('config', 'G-MEASUREMENT_ID', {
+        page_path: location.pathname,
+      });
+    }
+  }, [location]);
+
   useEffect(() => {
     if (location !== displayLocation) setTransitionStage("fadeOut");
   }, [location, displayLocation]);
@@ -46,6 +58,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       setDisplayLocation(location);
     }
   };
+
+  // Exclude FAQ and Newsletter from certain routes
+  const excludeFAQRoutes = ['/assessment/varc-va', '/assessment/varc-rc', '/assessment/dilr-di', 
+                           '/assessment/dilr-lr', '/assessment/quants'];
+  const showFAQAndNewsletter = !excludeFAQRoutes.includes(location.pathname);
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-background overflow-hidden">
@@ -64,6 +81,14 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             {children}
           </motion.div>
         </AnimatePresence>
+        
+        {/* Add FAQ and Newsletter components to most pages */}
+        {showFAQAndNewsletter && (
+          <>
+            <FAQSection />
+            <NewsletterSignup />
+          </>
+        )}
       </div>
     </div>
   );
