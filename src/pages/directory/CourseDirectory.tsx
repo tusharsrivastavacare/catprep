@@ -5,11 +5,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/ta
 import { ChevronDown, ChevronRight, BookOpen, BookText, FilePlus2 } from "lucide-react";
 import { courseData, Section, Subsection, Topic } from "../../data/courseData";
 import TopicView from "../../components/TopicView";
+import StudyResourcesSection from "../../components/StudyResourcesSection";
 
 const CourseDirectory: React.FC = () => {
   const [selectedSection, setSelectedSection] = useState<string>("varc");
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [expandedSubsections, setExpandedSubsections] = useState<Record<string, boolean>>({});
+  const [showStudyResources, setShowStudyResources] = useState<boolean>(false);
 
   const toggleSubsection = (subsectionId: string) => {
     setExpandedSubsections(prev => ({
@@ -20,6 +22,19 @@ const CourseDirectory: React.FC = () => {
 
   const handleTopicClick = (topic: Topic) => {
     setSelectedTopic(topic);
+    setShowStudyResources(false);
+    // Scroll to topic view on mobile
+    setTimeout(() => {
+      const topicView = document.getElementById("topic-view");
+      if (window.innerWidth < 1024) { // Only scroll on mobile/tablet
+        topicView?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 100);
+  };
+
+  const handleStudyResourcesClick = () => {
+    setSelectedTopic(null);
+    setShowStudyResources(true);
     // Scroll to topic view on mobile
     setTimeout(() => {
       const topicView = document.getElementById("topic-view");
@@ -107,7 +122,7 @@ const CourseDirectory: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Directory Section */}
           <div className="lg:col-span-4 mb-8 lg:mb-0">
-            <div className="glass rounded-xl p-5 h-full">
+            <div className="glass rounded-xl p-5 h-full flex flex-col">
               <Tabs 
                 defaultValue={selectedSection} 
                 onValueChange={setSelectedSection}
@@ -127,13 +142,32 @@ const CourseDirectory: React.FC = () => {
                   </TabsContent>
                 ))}
               </Tabs>
+              
+              {/* Study Resources Button - Separate from tabs */}
+              <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <div
+                  className={`py-3 px-4 flex items-center justify-between cursor-pointer rounded-lg transition-colors ${
+                    showStudyResources 
+                      ? "bg-gray-50 dark:bg-gray-800" 
+                      : "hover:bg-gray-50 dark:hover:bg-gray-800"
+                  }`}
+                  onClick={handleStudyResourcesClick}
+                >
+                  <div className="flex items-center">
+                    <BookOpen className="mr-3 text-cat-blue" size={20} />
+                    <span className="font-medium">More things to help you study</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           
           {/* Topic View Section */}
           <div className="lg:col-span-8">
             <div id="topic-view" className="glass rounded-xl p-6">
-              {selectedTopic ? (
+              {showStudyResources ? (
+                <StudyResourcesSection />
+              ) : selectedTopic ? (
                 <TopicView topic={selectedTopic} />
               ) : (
                 <div className="flex flex-col items-center justify-center py-20 text-center">

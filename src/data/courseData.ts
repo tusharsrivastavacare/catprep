@@ -1,4 +1,3 @@
-
 export interface Topic {
   id: string;
   title: string;
@@ -490,5 +489,92 @@ export const courseData: Section[] = [
         ]
       }
     ]
+  }
+];
+
+export interface StudyResource {
+  id: string;
+  title: string;
+  type: 'doc' | 'sheet' | 'book';
+  link: string;
+  description?: string;
+}
+
+export const studyResources: StudyResource[] = [
+  {
+    id: 'study-guide',
+    title: 'More things to help you study',
+    type: 'doc',
+    link: 'https://docs.google.com/document/d/1gBGFchh0iRwoJR2YDJoUkHHd-KMnEr8czTRfNjJhROo/edit?usp=sharing'
+  },
+  {
+    id: 'mba-resources',
+    title: 'Free MBA prep Resources Sheet',
+    type: 'sheet',
+    link: 'https://docs.google.com/spreadsheets/d/121TJowkkWLeaPSAYp5Cokg0If9iwBtFDF6CZ5JWIYO0/edit?pli=1&gid=0#gid=0',
+    description: '(This sheet belongs to Shweta Arora, and I have no connection to it)'
+  }
+];
+
+export const bookResources: StudyResource[] = [
+  {
+    id: 'book-1000rc',
+    title: '1OOO RC',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1wrmalGTL7o-CNOfCeYTIlQVbmAtd8xrV/view?usp=drive_link'
+  },
+  {
+    id: 'book-di-lr',
+    title: 'DI LR - A S- Tata Mcgraw hill',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1Aw0pL0nJfZSoxpEypRNQ-N8e8iAFtR1q/view?usp=drive_link'
+  },
+  {
+    id: 'book-disha',
+    title: 'Disha - 1994-2016 CAT Topic wise',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1TfOufRZf1V8BsjX4QHTNCxR5d9LjNEVH/view?usp=drive_link'
+  },
+  {
+    id: 'book-formulas',
+    title: 'FORMULAS',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1Tkurusa4C5mo4rAzmcCRAunRzymyO31t/view?usp=drive_link'
+  },
+  {
+    id: 'book-greatest-rcs',
+    title: 'Greatest RCs of All Time',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1jBDxXAOVlnlvecjZMJ99QALYxzfpZeOZ/view?usp=drive_link'
+  },
+  {
+    id: 'book-psychometric',
+    title: 'How to Pass Graduate Psychometric Tests Essential Preparation for Numerical and Verbal Ability Tests Plus Personality Questionnaires',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1vBzHLhm1ZhNwwbj52JyFBL73tAhi2lv-/view?usp=drive_link'
+  },
+  {
+    id: 'book-nmat',
+    title: 'NMAT by GMAC Test - Practice Sample Questions',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1KExETYE-NEGK0T-L6VkMjVEPZ7c_Z-1J/view?usp=drive_link'
+  },
+  {
+    id: 'book-qa-tata',
+    title: 'QA - A S- Tata Mcgraw hill - 6th Edition',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1cK64iu7I8RFlV6AT_VkcXwTwFLE4oJvg/view?usp=drive_link'
+  },
+  {
+    id: 'book-rs-reasoning',
+    title: 'RS Aggarwal Reasoning Book (mainly for NON CAT)',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/17sSffh8BKCEnppJtqIGBw5HzocNjbDLU/view?usp=drive_link'
+  },
+  {
+    id: 'book-rs-verbal',
+    title: 'RS Aggarwal Verbal Reasoning Book',
+    type: 'book',
+    link: 'https://drive.google.com/file/d/1lEYBp0q2CWheYMeo_Y74eRGs1moJrooh/view?usp=drive_link'
   }
 ];

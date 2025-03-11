@@ -1,7 +1,8 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { X, ExternalLink } from 'lucide-react';
+import ActionButton from './ActionButton';
 
 interface PDFViewerProps {
   pdfUrl: string;
@@ -14,14 +15,30 @@ const PDFViewer: React.FC<PDFViewerProps> = ({ pdfUrl, onClose, title }) => {
 
   // Extract the file ID from Google Drive URL
   const getGoogleDriveEmbedUrl = (url: string) => {
+    // Handle Google Docs links
+    if (url.includes('docs.google.com/document')) {
+      return url.replace('/edit', '/preview');
+    }
+    
+    // Handle Google Sheets links
+    if (url.includes('docs.google.com/spreadsheets')) {
+      return url.replace('/edit', '/preview');
+    }
+    
+    // Handle regular Drive links
     const match = url.match(/\/file\/d\/(.+?)\/view/);
     if (match && match[1]) {
       return `https://drive.google.com/file/d/${match[1]}/preview`;
     }
+    
     return url;
   };
 
   const embedUrl = getGoogleDriveEmbedUrl(pdfUrl);
+  
+  const openInNewTab = () => {
+    window.open(pdfUrl, '_blank');
+  };
 
   return (
     <motion.div
@@ -41,15 +58,28 @@ const PDFViewer: React.FC<PDFViewerProps> = ({ pdfUrl, onClose, title }) => {
         className="relative bg-white dark:bg-gray-900 rounded-lg shadow-xl w-full max-w-6xl h-[85vh] flex flex-col"
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
+          <h3 className="text-xl font-semibold text-gray-800 dark:text-white truncate mr-2">
             {title || 'PDF Document'}
           </h3>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          >
-            <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
-          </button>
+          <div className="flex items-center gap-2">
+            <ActionButton
+              variant="secondary"
+              size="small"
+              onClick={openInNewTab}
+              showArrow={false}
+            >
+              <div className="flex items-center gap-2">
+                <ExternalLink size={16} />
+                <span className="hidden sm:inline">Open in New Tab</span>
+              </div>
+            </ActionButton>
+            <button
+              onClick={onClose}
+              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            >
+              <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
+            </button>
+          </div>
         </div>
         
         <div className="relative flex-1 w-full bg-gray-100 dark:bg-gray-800">
