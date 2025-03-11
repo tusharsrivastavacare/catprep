@@ -503,7 +503,7 @@ export interface StudyResource {
 export const studyResources: StudyResource[] = [
   {
     id: 'study-guide',
-    title: 'More content',
+    title: 'More things to help you study',
     type: 'doc',
     link: 'https://docs.google.com/document/d/1gBGFchh0iRwoJR2YDJoUkHHd-KMnEr8czTRfNjJhROo/edit?usp=sharing'
   },
@@ -578,3 +578,4 @@ export const bookResources: StudyResource[] = [
     link: 'https://drive.google.com/file/d/1lEYBp0q2CWheYMeo_Y74eRGs1moJrooh/view?usp=drive_link'
   }
 ];
+
